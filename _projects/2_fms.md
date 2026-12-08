@@ -16,7 +16,7 @@ A fleet operator needs to know what every passenger is doing, seat by seat, all 
 
 I designed and built the deployed inference system for a national fleet-management R&D programme (TRL 4 to 7).
 
-Four in-cabin cameras publish to four ROS 2 topics on one **NVIDIA Jetson AGX Orin 64GB**. The board sends one 10 Hz JSON stream to the car's occupant-monitoring controller over TCP. It covers ten classes per seat, five actions and five states, for up to five people at once.
+Four cameras, two in-cabin infrared fisheye cameras and two road-facing cameras, publish to four ROS 2 topics on one **NVIDIA Jetson AGX Orin 64GB**. The board sends one 10 Hz JSON stream to the car's occupant-monitoring controller over TCP. It covers ten classes per seat, five actions and five states, for up to five people at once.
 
 {% include figure.liquid loading="eager" path="assets/img/projects/fms_pipeline.svg" class="img-fluid rounded" %}
 
@@ -30,7 +30,7 @@ The buffer stage is what makes per-seat classification work. You cannot tell "pu
 
 ## Result
 
-- **TensorRT FP16 cut in-cabin inference from 14.44 ms to 9.59 ms per frame**, which kept the 10 Hz schedule.
+- **TensorRT FP16 cut in-cabin inference from 14.44 ms to 9.59 ms per frame** on an RTX 3090 Ti development GPU, holding the 10 Hz schedule. The Jetson Orin benchmark is still pending.
 - The converted engine gave the same answer as PyTorch on **all 120 seat-state cases**. A conversion that changes answers is a bug, so this check had to pass before deployment.
 - **Mixed precision, decided by measurement.** INT8 was fine for detection: it changed zero labels across the evaluation set. Pose stayed at FP16, because INT8 there gave a **38x keypoint coordinate error**. The same quantization choice was right for one stage and badly wrong for the next. That is why I measured each stage separately.
 

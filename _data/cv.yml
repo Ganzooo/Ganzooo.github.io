@@ -24,8 +24,8 @@ cv:
         end_date: present
         highlights:
           - "Driver-state monitoring system built to the requirement UN-R171 Section 5.5.4 sets for DCAS: gaze zone, eye closure (EAR), PERCLOS and head pose feeding a six-rule Euro NCAP state machine. Produced the conformance mapping across UN-R171, GSR II, Euro NCAP and UN-R157."
-          - "Multi-camera in-cabin inference system: four cameras through ROS 2 on a single NVIDIA Jetson AGX Orin 64GB, one 10 Hz JSON stream over TCP. TensorRT FP16 cut inference from 14.44 to 9.59 ms per frame."
-          - "QueryGaze: single-pass gaze-target model on a frozen DINOv3 backbone, 0.956 GazeFollow AUC at 15M parameters, real time on-device."
+          - "Multi-camera in-cabin inference system: four cameras (two in-cabin infrared fisheye, two road-facing) through ROS 2 on a single NVIDIA Jetson AGX Orin 64GB, one 10 Hz JSON stream over TCP. TensorRT FP16 cut inference from 14.44 to 9.59 ms per frame."
+          - "QueryGaze: single-pass gaze-target model on a frozen DINOv3 backbone, 0.926 GazeFollow AUC at 14.8M parameters (0.956 with ViT-B, 95M), FP16 on Qualcomm NPUs."
           - "Real-time super-resolution for edge NPUs; first place at AIS 2024 (CVPR) and Mobile AI 2022 (ECCV)."
           - "On-device LLM inference (LLaMA-3.2, Qwen, DeepSeek) on Raspberry Pi 4: 2x faster at 4.91 W vs 5.52 W."
           - "Autonomous-driving perception: semantic segmentation (77.1% mIoU at 102 FPS), 2D/3D detection, traffic-light recognition, sensor-integrity models on TI TDA4VM and NVIDIA Xavier."
@@ -89,7 +89,7 @@ cv:
 
     Skills:
       - label: Efficient & Edge AI
-        details: "INT8 PTQ/QAT, structural pruning, reparameterization (RepConv), TensorRT, ONNX Runtime, CUDA, TFLite/LiteRT; NVIDIA Jetson/Xavier, TI TDA4VM, NextChip NPU, Qualcomm Hexagon/Snapdragon, Hailo, Synaptics, Raspberry Pi"
+        details: "INT8 PTQ/QAT, structural pruning, reparameterization (RepConv), TensorRT, ONNX Runtime, TFLite/LiteRT; NVIDIA Jetson/Xavier, TI TDA4VM, NextChip NPU, Qualcomm Hexagon/Snapdragon, Hailo, Synaptics, Raspberry Pi"
       - label: Computer Vision
         details: "Semantic segmentation, 2D/3D object detection, action recognition, gaze estimation, super-resolution, image restoration"
       - label: Deep Learning

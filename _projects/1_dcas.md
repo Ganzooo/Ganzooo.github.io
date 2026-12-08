@@ -49,17 +49,17 @@ Gaze zone is the signal the state machine leans on hardest, and it needs a model
 
 QueryGaze runs in a single pass. It reuses the DETR detection queries as gaze prompts for each person, on a frozen DINOv3 backbone. The queries already find each person, so I reuse them to condition that person's gaze prediction. One pass covers everyone in the frame.
 
-The backbone stays frozen. That keeps the number of trained parameters small and makes the model behave more predictably under quantization. It is deployed to an automotive edge NPU with ViT-aware INT8 quantization.
+The backbone stays frozen. That keeps the number of trained parameters small and makes the model behave more predictably under quantization. The full single-pass pipeline runs in FP16 entirely on Qualcomm NPUs: 14.2 ms on Snapdragon 8 Elite and 32.7 ms on the SA8295P automotive platform, profiled on the physical devices. A smaller 10.2M-parameter variant with a CNN backbone (0.935 AUC) quantizes to INT8 (W8A8) on the Snapdragon 8 Elite NPU with no measurable accuracy loss.
 
 {% include figure.liquid loading="eager" path="assets/img/projects/querygaze_arch.svg" class="img-fluid rounded" %}
 
-<div class="caption">The detection queries that already locate each person are reused to condition that person's gaze prediction, so one forward pass covers everyone in the frame. The DINOv3 backbone stays frozen, which keeps the trained parameter count small and the activation ranges predictable under INT8.</div>
+<div class="caption">The detection queries that already locate each person are reused to condition that person's gaze prediction, so one forward pass covers everyone in the frame. The DINOv3 backbone stays frozen, which keeps the trained parameter count small.</div>
 
 {% include figure.liquid loading="eager" path="assets/img/projects/querygaze_qualitative.jpg" class="img-fluid rounded z-depth-1" %}
 
 <div class="caption">QueryGaze on GazeFollow and ChildPlay. The green box is the head the model detected itself, the ray is the predicted gaze direction, and the bright region is the predicted gaze target.</div>
 
-**Results.** 0.956 GazeFollow AUC, above the 0.924 human benchmark. 15M parameters. Real time on-device.
+**Results.** 0.926 GazeFollow AUC with the 14.8M-parameter model and 0.956 with the ViT-B (95M) model, both above the 0.924 human benchmark.
 
 Checked with multi-seed, placebo-controlled ablations plus zero-shot evaluation on four gaze benchmarks. The placebo control is the important part. If you add a component and accuracy goes up, you have learned nothing until you also add a component that should do nothing and confirm it does nothing. Without that you are measuring seed variance and calling it a result.
 
