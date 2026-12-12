@@ -7,9 +7,8 @@ first_name: Ganzorig
 middle_name:
 last_name: Gankhuyag
 description: >
-  Computer-vision researcher working on efficient, on-device AI --
-  making state-of-the-art vision and vision-language models run inside real
-  latency, memory and power budgets on edge hardware.
+  Computer-vision researcher at KETI working on autonomous-driving perception,
+  in-cabin sensing, vision-language models and efficient on-device AI.
 footer_text: >
   Built with al-folio. Hosted on GitHub Pages.
 keywords: efficient AI, edge AI, on-device inference, computer vision, quantization, super-resolution, vision-language models, driver monitoring

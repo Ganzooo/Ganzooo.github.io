@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Computer-vision researcher at <a href="https://www.keti.re.kr/">KETI</a> — efficient and on-device AI.
+subtitle: Computer-vision researcher at <a href="https://www.keti.re.kr/">KETI</a> — autonomous-driving perception, in-cabin sensing, vision-language models and on-device AI.
 
 profile:
   align: right
@@ -47,12 +47,11 @@ Outside KETI I am part of **[Team Z6](https://teamz6.github.io/)**, a study grou
 
 ## Research Interests
 
-- Efficient on-device inference — quantization, pruning, reparameterization
-- Vision-language models under hard token and memory budgets
-- Synthetic data and sim-to-real for perception, where real data is scarce
-- End-to-end self-driving with vision-language models
-- Driver and occupant monitoring, to UN-R171 and Euro NCAP requirements
 - Autonomous-driving perception on automotive SoCs
+- Driver and occupant monitoring, to UN-R171 and Euro NCAP requirements
+- Vision-language models, and end-to-end self-driving with them
+- Synthetic data and sim-to-real for perception, where real data is scarce
+- Efficient on-device inference — quantization, pruning, reparameterization
 - Real-time super-resolution and image restoration
 
 ## Focus, in order
