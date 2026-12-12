@@ -11,6 +11,7 @@ profile:
   more_info: >
     <p>Korea Electronics Technology Institute</p>
     <p>Seoul, South Korea</p>
+    <p>U.S. permanent resident, relocating to the San Francisco Bay Area</p>
 
 selected_papers: true
 social: true
@@ -32,7 +33,7 @@ I started on the outside of the car. I worked on real-time semantic segmentation
 
 Once the car was on the road, safety became the focus. A dirty lens or a dead pixel does not matter much in a lab, but it matters when the car is driving in traffic. I worked on error-pixel recovery, camera soil detection, action recognition and emergency-vehicle detection.
 
-After that I moved inside the cabin, and that is where most of my work is now. UN-R171 says a car that steers for you must check that you are still paying attention. I built a **driver-state monitoring system** for that rule, with a six-rule Euro NCAP state machine. I also built a **four-camera system** on one Jetson AGX Orin at a fixed 10 Hz: two in-cabin infrared cameras recognise what each passenger is doing, and two cameras face the road.
+After that I moved inside the cabin, and that is where most of my work is now. UN-R171 says a car that steers for you must check that you are still paying attention. I built a **driver-state monitoring system** for that rule, with a six-rule Euro NCAP state machine. I also built a **four-camera system** on one Jetson AGX Orin at a fixed 10 Hz: two in-cabin infrared cameras recognise what each passenger is doing, and two cameras face the road. Real in-cabin data is expensive to collect, so I add synthetic images from image-generation models to the real training data for the seat-monitoring and driver-monitoring models. For seat-state detection that took 5 real photos to over 1,000 training images, and the paper won the ICTC 2026 Best Paper Award. I am also co-corresponding author of a **Sim2Real** traffic-safety VQA paper at the ECCV 2026 workshops.
 
 I am now starting work on **end-to-end self-driving with vision-language models (VLM)**, which brings me back to the driving task itself.
 
@@ -48,6 +49,7 @@ Outside KETI I am part of **[Team Z6](https://teamz6.github.io/)**, a study grou
 
 - Efficient on-device inference — quantization, pruning, reparameterization
 - Vision-language models under hard token and memory budgets
+- Synthetic data and sim-to-real for perception, where real data is scarce
 - End-to-end self-driving with vision-language models
 - Driver and occupant monitoring, to UN-R171 and Euro NCAP requirements
 - Autonomous-driving perception on automotive SoCs

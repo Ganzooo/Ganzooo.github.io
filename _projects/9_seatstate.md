@@ -30,6 +30,7 @@ A shared or fleet car has to know the state of each seat between trips: is it cl
 
 ## Result
 
+- **Best Paper Award, ICTC 2026** (main track) for the paper on this work: _In-Cabin Seat Contamination and Left-Object Detection Using a Compact Vision-Language Model Distilled from Diffusion-Synthesized Data_ ([announcement](https://ictc.org/board/article/5464))
 - Training data scaled about **200x** from the real photographs available
 - Splitting the task in two made the structured output much more reliable than one image-to-JSON pass
 

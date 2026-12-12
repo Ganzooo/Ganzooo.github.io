@@ -19,13 +19,14 @@ So this is a compliance part, not a demo. It has to give an answer to "was the d
 This is KETI's in-cabin track in a national SDV programme with nine institutions (TRL 4 to 7). I did the whole thing:
 
 - **Specification.** I turned the UN-R171 Section 5.5.4 requirement into a spec we could test against: what to measure, at what threshold, over what time window.
-- **Dataset.** I chose the sensor setup and the capture scenarios, decided how to split train and eval, and collected the data.
+- **Dataset.** I chose the sensor setup (infrared fisheye cameras) and the capture scenarios, decided how to split train and eval, and collected the data by recording ROS bags. I wrote the labeling guide and led two annotators. Real in-cabin data is expensive to collect, so I added synthetic images from image-generation models to the real training data.
+- **Calibration.** I calibrated the infrared fisheye cameras with a checkerboard: intrinsics, including the fisheye distortion, and extrinsics, each camera's position and angle in the vehicle.
 - **Method.** I proposed the signals: gaze zone, eye closure (EAR), PERCLOS, and head pose.
 
 {% include figure.liquid loading="eager" path="assets/img/projects/dcas_gaze_zone.png" class="img-fluid rounded" %}
 
 <div class="caption">Gaze zone is derived by binning head-pose yaw. The boundaries are per-vehicle and live in the calibration file, not in the code, so a different cabin geometry is a config change rather than a code change.</div>
-- **System.** I built the running pipeline, from the camera driver and ROS integration through to the output signals.
+- **System.** I built the running pipeline, from the camera driver and ROS integration through to the output signals, including the C++ TensorRT inference. I replayed the recorded ROS bags to debug it.
 
 Those four signals feed a six-rule Euro NCAP state machine. It puts the driver in one of four states: `NORMAL`, `DISTRACTED`, `DROWSY`, `UNRESPONSIVE`.
 

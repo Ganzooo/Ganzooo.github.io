@@ -6,8 +6,6 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Ganzorig
 middle_name:
 last_name: Gankhuyag
-contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
 description: >
   Computer-vision researcher working on efficient, on-device AI --
   making state-of-the-art vision and vision-language models run inside real
