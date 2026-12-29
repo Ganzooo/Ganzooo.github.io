@@ -39,7 +39,7 @@
 <text class="t" x="1470.0" y="45" text-anchor="middle">ACTION</text>
 <text class="n" x="1470.0" y="102" text-anchor="middle">Action recognition</text>
 <text class="s" x="1470.0" y="128" text-anchor="middle">DualTemporalActionNet</text>
-<text class="s" x="1470.0" y="145" text-anchor="middle">9 classes</text>
+<text class="s" x="1470.0" y="145" text-anchor="middle">10 classes</text>
 <path d="M1592 118.0 L1614 118.0" stroke="#b9bec6" stroke-width="1.6"/><path d="M1610 113.5 L1615 118.0 L1610 122.5" fill="none" stroke="#b9bec6" stroke-width="1.6"/>
 <rect x="1620" y="40" width="232" height="156" rx="12" fill="#f7f8f9" stroke="#8a6fb5" stroke-width="1.5"/>
 <rect x="1699.2" y="27" width="73.6" height="26" rx="13" fill="#8a6fb5"/>

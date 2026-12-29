@@ -18,7 +18,7 @@ I designed and built the deployed inference system for a national fleet-manageme
 
 Four cameras, two in-cabin infrared fisheye cameras and two road-facing cameras, publish to four ROS 2 topics on one **NVIDIA Jetson AGX Orin 64GB**. The board sends one 10 Hz JSON stream to the car's occupant-monitoring controller over TCP. It covers ten classes per seat, five actions and five states, for up to five people at once.
 
-**I wrote the C++.** The ROS 2 camera-ingest nodes (GStreamer) and the TensorRT inference path: pre-processing, engine calls and post-processing.
+**I wrote the camera nodes and the inference path.** The ROS 2 camera-ingest nodes are in C++ (GStreamer). The TensorRT inference path is in Python: pre-processing, engine calls and post-processing.
 
 **I calibrated the cameras and built the dataset.** I calibrated the in-cabin infrared fisheye cameras with a checkerboard, for intrinsics including the fisheye distortion and for extrinsics in the vehicle frame. I collected the in-cabin dataset by recording ROS bags, wrote the labeling guide and led two annotators, and replayed the recorded bags to debug the pipeline.
 
@@ -34,9 +34,9 @@ The buffer stage is what makes per-seat classification work. You cannot tell "pu
 
 ## Result
 
-- **TensorRT FP16 cut in-cabin inference from 14.44 ms to 9.59 ms per frame** on an RTX 3090 Ti development GPU, holding the 10 Hz schedule. The Jetson Orin benchmark is still pending.
+- **TensorRT FP16 cut in-cabin inference from 14.44 ms to 9.59 ms per frame** on an RTX 3090 Ti development GPU, and the output stream measured 10.0 records per second on the Jetson AGX Orin.
 - The converted engine gave the same answer as PyTorch on **all 120 seat-state cases**. A conversion that changes answers is a bug, so this check had to pass before deployment.
-- **Mixed precision, decided by measurement.** INT8 was fine for detection: it changed zero labels across the evaluation set. Pose stayed at FP16, because INT8 there gave a **38x keypoint coordinate error**. The same quantization choice was right for one stage and badly wrong for the next. That is why I measured each stage separately.
+- **Precision, decided by measurement.** INT8 changed zero detection labels across the evaluation set, but for pose it gave a **38x keypoint coordinate error**. The delivered configuration runs FP16 for every model. The same quantization choice can be harmless for one stage and badly wrong for the next. That is why I measured each stage separately.
 
 <span class="code-note">Programme code is not public.</span>
 

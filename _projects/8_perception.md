@@ -20,7 +20,7 @@ Beyond the public benchmark, I validated it on KETI's own 14-class driving datas
 
 {% include figure.liquid loading="eager" path="assets/img/projects/seg_conditions.svg" class="img-fluid rounded" %}
 
-**2D detection.** A YOLOv7 detector for emergency-vehicle and traffic-police perception, structurally pruned and deployed to a NextChip APACHE6 NPU.
+**2D detection.** A YOLOv7 detector for emergency-vehicle and traffic-police perception, structurally pruned and adapted to run on an automotive NPU. A second-stage classifier names the emergency-vehicle type.
 
 **Traffic lights.** ResNet and ResNet+LSTM classification with a detector and a SORT tracker, so the decision uses time as well as one frame. A light hidden behind a truck for a moment should not read as "off".
 
@@ -30,8 +30,9 @@ Beyond the public benchmark, I validated it on KETI's own 14-class driving datas
 | -------------------------- | --------------------------------------------------------------- | -------------------- |
 | Semantic segmentation      | 77.1% mean IoU (Cityscapes) at 102 FPS                          | RTX 2080Ti           |
 | Segmentation, KETI dataset | 77% day / 69% night / 77% rain mean IoU                         | -                    |
-| 2D detection               | 2x parameter reduction at 0.02 mAP cost; 95% accuracy at 45 FPS | NextChip APACHE6 NPU |
-| Traffic-light recognition  | 90% accuracy                                                    | -                    |
+| 2D detection               | 2x parameter reduction at 0.02 mAP cost                         | Automotive NPU       |
+| Emergency-vehicle type     | 97.8% (479 of 490 images, 4 types)                              | -                    |
+| Traffic-light recognition  | 99.1% validation accuracy, 7 light states (public AIHub data)   | -                    |
 | Error-pixel recovery       | Real-time restoration                                           | TI TDA4VM            |
 
 ### What the condition split shows

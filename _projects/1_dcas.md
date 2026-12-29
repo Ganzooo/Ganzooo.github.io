@@ -26,7 +26,7 @@ This is KETI's in-cabin track in a national SDV programme with nine institutions
 {% include figure.liquid loading="eager" path="assets/img/projects/dcas_gaze_zone.png" class="img-fluid rounded" %}
 
 <div class="caption">Gaze zone is derived by binning head-pose yaw. The boundaries are per-vehicle and live in the calibration file, not in the code, so a different cabin geometry is a config change rather than a code change.</div>
-- **System.** I built the running pipeline, from the camera driver and ROS integration through to the output signals, including the C++ TensorRT inference. I replayed the recorded ROS bags to debug it.
+- **System.** I built the running pipeline, from the camera driver and ROS integration through to the output signals. The camera driver is in C++ and the models run from Python (ONNX Runtime, MediaPipe). It runs live on a Jetson AGX Orin at 9-10 results per second with a face in view. I replayed the recorded ROS bags to debug it.
 
 Those four signals feed a six-rule Euro NCAP state machine. It puts the driver in one of four states: `NORMAL`, `DISTRACTED`, `DROWSY`, `UNRESPONSIVE`.
 

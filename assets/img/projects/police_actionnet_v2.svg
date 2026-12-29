@@ -29,7 +29,7 @@
 <text class='t' x='1040.0' y='145' text-anchor='middle'>OUTPUT</text>
 <text class='n' x='1040.0' y='190' text-anchor='middle'>Gesture class</text>
 <text class='s' x='1040.0' y='214' text-anchor='middle'>99% at 33 FPS</text>
-<text class='s' x='1040.0' y='231' text-anchor='middle'>on the edge box</text>
+<text class='s' x='1040.0' y='231' text-anchor='middle'>on the edge device</text>
 <path d='M266 198.0 L320 126' stroke='#b9bec6' stroke-width='1.8' fill='none'/>
 <path d='M314 121.5 L320 126 L314 130.5' fill='none' stroke='#b9bec6' stroke-width='1.8'/>
 <path d='M266 198.0 L320 278' stroke='#b9bec6' stroke-width='1.8' fill='none'/>

@@ -89,7 +89,7 @@ cv:
 
     Skills:
       - label: Efficient & Edge AI
-        details: "INT8 PTQ/QAT, structural pruning, reparameterization (RepConv), TensorRT, ONNX Runtime, TFLite/LiteRT; NVIDIA Jetson/Xavier, TI TDA4VM, NextChip NPU, Qualcomm Hexagon/Snapdragon, Hailo, Synaptics, Raspberry Pi"
+        details: "INT8 PTQ/QAT, structural pruning, reparameterization (RepConv), TensorRT, ONNX Runtime, TFLite/LiteRT; NVIDIA Jetson/Xavier, TI TDA4VM, automotive NPUs, Qualcomm Hexagon/Snapdragon, Hailo, Synaptics, Raspberry Pi"
       - label: Computer Vision
         details: "Semantic segmentation, 2D/3D object detection, action recognition, gaze estimation, super-resolution, image restoration"
       - label: Deep Learning
